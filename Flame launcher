@@ -1,0 +1,11 @@
+build_apk:
+  image: mingc/android-build-box:latest
+  script:
+    - unzip -q FlameLauncher.zip
+    - cd FlameLauncher
+    - wget -q https://services.gradle.org/distributions/gradle-8.7-bin.zip
+    - unzip -q gradle-8.7-bin.zip
+    - ./gradle-8.7/bin/gradle assembleDebug --no-daemon
+  artifacts:
+    paths:
+      - FlameLauncher/app/build/outputs/apk/debug/app-debug.apk
